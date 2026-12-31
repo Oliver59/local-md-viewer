@@ -6,7 +6,8 @@
   "description": "本地 file:// Markdown 文档阅读预览插件（Chrome Manifest V3，仿 Typora GitHub 风格）",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "vite build && vite build --config vite.content.config.ts"
+    "build": "vite build && vite build --config vite.content.config.ts",
+    "pack": "npm run build && node scripts/pack.mjs"
   },
   "dependencies": {
     "dompurify": "^3.2.4",

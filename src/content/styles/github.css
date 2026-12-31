@@ -103,6 +103,13 @@ body.lmv-body {
   background-color: rgba(208, 215, 222, 0.85);
 }
 
+.lmv-tool-btn[hidden],
+.lmv-toolbar-divider[hidden],
+.lmv-outline[hidden],
+.lmv-outline-backdrop[hidden] {
+  display: none !important;
+}
+
 .lmv-segmented {
   display: inline-flex;
   align-items: center;
