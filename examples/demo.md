@@ -7,6 +7,7 @@
 - 跳转到中文标题：[中英文混排与基础排版](#中英文混排与基础排版)
 - 跳转到表格：[GFM 表格](#gfm-表格)
 - 跳转到代码块：[代码块语法高亮](#代码块语法高亮)
+- 跳转到流程图：[Mermaid 流程图](#mermaid-流程图)
 - 跳转到相对文档：[打开 linked.md](./linked.md)
 - 跳转到外部网页：[GitHub（应在新标签页打开）](https://github.com)
 
@@ -94,6 +95,43 @@ npm run typecheck && npm run build
 ```
 这里是一段没有指定语言的代码块，
 用于确认回退转义逻辑正常：<script>alert('不应执行')</script>
+```
+
+---
+
+## Mermaid 流程图
+
+### 纵向流程图（含中文节点、分支与子图）
+
+```mermaid
+flowchart TD
+    A[双击或拖入本地 .md 文件] --> B{已开启「允许访问文件网址」?}
+    B -- 否 --> C[引导页提示开启权限]
+    B -- 是 --> D[读取原始字节并按 UTF-8 解码]
+    subgraph 渲染管道
+        D --> E[markdown-it + GFM 解析]
+        E --> F[highlight.js 代码高亮]
+        E --> G[Mermaid 流程图渲染 SVG]
+    end
+    F --> H[DOMPurify 安全过滤并展示]
+    G --> H
+```
+
+### 横向流程图
+
+```mermaid
+flowchart LR
+    Source[Markdown 原文] --> Parse[解析与净化] --> View[GitHub 浅色阅读视图]
+    View <--> Raw[原始源码视图]
+```
+
+### 语法错误降级测试
+
+下面这段代码块刻意包含 Mermaid 语法错误，用于验证：页面应显示浅红色错误提示并保留源码，且**不应**影响上方两张正常流程图或其他正文。
+
+```mermaid
+flowchart TD
+    A[起点] --> --> B[语法错误节点
 ```
 
 ---

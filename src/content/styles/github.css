@@ -334,6 +334,37 @@ body.lmv-body {
   background-color: var(--lmv-bg);
 }
 
+/* Mermaid 流程图容器与错误降级提示 */
+.markdown-body .lmv-mermaid {
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.markdown-body .lmv-mermaid-diagram {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.markdown-body .lmv-mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.markdown-body .lmv-mermaid-error {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 129, 130, 0.4);
+  border-radius: 6px;
+  background-color: #ffebe9;
+  color: #cf222e;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 /* 移动端/窄窗留白调整 */
 @media (max-width: 768px) {
   #lmv-app {
@@ -383,9 +414,16 @@ body.lmv-body {
   .markdown-body pre,
   .markdown-body blockquote,
   .markdown-body img,
-  .markdown-body tr {
+  .markdown-body tr,
+  .markdown-body .lmv-mermaid,
+  .markdown-body .lmv-mermaid-diagram {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .markdown-body .lmv-mermaid-diagram svg {
+    max-width: 100% !important;
+    height: auto !important;
   }
 
   .markdown-body pre {

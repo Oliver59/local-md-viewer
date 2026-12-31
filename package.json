@@ -1,6 +1,6 @@
 {
   "name": "local-md-viewer",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "本地 file:// Markdown 文档阅读预览插件（Chrome Manifest V3，仿 Typora GitHub 风格）",
@@ -12,7 +12,8 @@
     "dompurify": "^3.2.4",
     "highlight.js": "^11.11.1",
     "markdown-it": "^14.1.0",
-    "markdown-it-task-lists": "^2.1.1"
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^13.0.0"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.312",

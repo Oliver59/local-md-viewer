@@ -2,6 +2,7 @@ import 'highlight.js/styles/github.css';
 import './styles/github.css';
 import { readLocalMarkdown } from './decoder';
 import { renderMarkdown } from './markdown';
+import { renderMermaidDiagrams } from './mermaid';
 
 /**
  * 判断当前页面是否为 Chrome 默认渲染的本地纯文本 Markdown 页面
@@ -128,6 +129,11 @@ async function init(): Promise<void> {
   document.body.replaceChildren(toolbar, app);
   document.body.classList.add('lmv-body');
 
+  scrollToHashIfPresent();
+
+  // 必须在真实 DOM 挂载后再渲染 Mermaid，避免节点尺寸计算错误；
+  // 渲染完成后重新校正锚点滚动位置。
+  await renderMermaidDiagrams(renderedArticle);
   scrollToHashIfPresent();
 }
 

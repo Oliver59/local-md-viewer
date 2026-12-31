@@ -67,6 +67,28 @@ function externalLinkPlugin(md: MarkdownIt): void {
   };
 }
 
+/**
+ * Mermaid 围栏代码块插件：识别 ```mermaid 代码块并输出安全占位容器，
+ * 避免被 highlight.js 当作普通代码高亮，后续由 mermaid.ts 在真实 DOM 中渲染为 SVG。
+ */
+function mermaidFencePlugin(md: MarkdownIt): void {
+  const defaultFence =
+    md.renderer.rules.fence ??
+    ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+
+  md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+    const token = tokens[idx];
+    const lang = token.info.trim().split(/\s+/)[0].toLowerCase();
+
+    if (lang === 'mermaid') {
+      const escapedCode = md.utils.escapeHtml(token.content);
+      return `<div class="lmv-mermaid" data-mermaid="true"><pre class="lmv-mermaid-source"><code>${escapedCode}</code></pre></div>\n`;
+    }
+
+    return defaultFence(tokens, idx, options, env, self);
+  };
+}
+
 // 仅允许任务列表使用的只读 <input type="checkbox">，移除其他所有 <input> 标签
 let sanitizeHookRegistered = false;
 function ensureSanitizeHook(): void {
@@ -119,6 +141,7 @@ function createMarkdownRenderer(): MarkdownIt {
   md.use(taskLists, { enabled: false, label: true });
   md.use(headingAnchorPlugin);
   md.use(externalLinkPlugin);
+  md.use(mermaidFencePlugin);
 
   return md;
 }
@@ -135,7 +158,7 @@ export function renderMarkdown(source: string): string {
   return DOMPurify.sanitize(rawHtml, {
     USE_PROFILES: { html: true },
     ADD_TAGS: ['input'],
-    ADD_ATTR: ['target', 'rel', 'checked', 'disabled', 'type'],
+    ADD_ATTR: ['target', 'rel', 'checked', 'disabled', 'type', 'data-mermaid'],
     // 允许 http/https/mailto/file、相对路径与页内 # 锚点
     ALLOWED_URI_REGEXP:
       /^(?:(?:(?:f|ht)tps?|mailto|file):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i,

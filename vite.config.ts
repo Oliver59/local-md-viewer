@@ -7,6 +7,10 @@ const rootDir = fileURLToPath(new URL('.', import.meta.url));
 // 第一阶段构建：输出 popup.html、background.js，并复制 public/ 下的静态资源
 export default defineConfig({
   publicDir: 'public',
+  esbuild: {
+    // 统一使用 ASCII 转义输出，避免 Chromium 扩展校验拒绝 Unicode 非字符
+    charset: 'ascii',
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
