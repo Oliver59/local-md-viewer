@@ -34,7 +34,8 @@ local-md-viewer/
 │   │   ├── decoder.ts           # 三级 UTF-8 原始字节读取链路（SW → fetch → XHR → <pre>）
 │   │   ├── markdown.ts          # markdown-it + task-lists + highlight.js + DOMPurify + Mermaid 占位
 │   │   ├── mermaid.ts           # Mermaid 流程图渲染（真实 DOM 挂载后调用、strict 模式与错误降级）
-│   │   └── styles/github.css    # 仿 Typora GitHub 浅色排版与 @media print 打印样式
+│   │   ├── outline.ts           # 左侧轻量文档大纲（层级归一化、滚动联动、宽窄屏自适应）
+│   │   └── styles/github.css    # 仿 Typora GitHub 浅色排版、大纲/工具栏与 @media print 样式
 │   ├── popup/
 │   │   ├── main.ts              # 权限状态检测弹窗与首次安装引导页逻辑
 │   │   └── style.css
@@ -71,7 +72,7 @@ npm run build
 
 ## 协作与演进原则
 
-- 保持轻量克制：不擅自添加需求未明确要求的功能（如编辑模式、深色主题、目录大纲、打印按钮、代码复制按钮等）。
+- 保持轻量克制：不擅自添加需求未明确要求的功能（如编辑模式、深色主题、打印按钮、代码复制按钮等）。
 - 修改 `public/manifest.json` 时同步核对 `host_permissions` 与 `content_scripts.matches` 的后缀列表保持一致。
 - 不要提交 `dist/`、`node_modules/` 等构建产物或本地临时文件。
 - 未经用户明确要求，不要在改动完成后擅自执行 `git commit` 或 `git push`。

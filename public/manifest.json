@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Local Markdown Viewer",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "本地 file:// Markdown 文档阅读预览插件（仿 Typora GitHub 风格）",
   "icons": {
     "16": "icons/icon16.png",
