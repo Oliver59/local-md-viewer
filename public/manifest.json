@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Local Markdown Viewer",
   "version": "1.2.0",
-  "description": "本地 file:// Markdown 文档阅读预览插件（仿 Typora GitHub 风格）",
+  "description": "离线预览本地 Markdown 文件（file://），仿 Typora GitHub 风格，支持 UTF-8 防乱码、代码高亮、Mermaid 与轻量大纲。",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

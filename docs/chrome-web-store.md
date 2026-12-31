@@ -31,9 +31,9 @@
 Local Markdown Viewer
 ```
 
-**简短说明 / Summary**（上限 132 字符，以下 70 字符）：
+**简短说明 / Summary**（上限 132 字符，以下 79 字符）：
 ```text
-离线预览本地 file:// Markdown 文件，仿 Typora GitHub 风格，支持代码高亮、Mermaid 流程图与轻量大纲。
+离线预览本地 Markdown 文件（file://），仿 Typora GitHub 风格，支持 UTF-8 防乱码、代码高亮、Mermaid 与轻量大纲。
 ```
 
 **详细说明 / Description**：
