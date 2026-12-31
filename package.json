@@ -1,0 +1,24 @@
+{
+  "name": "local-md-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "本地 file:// Markdown 文档阅读预览插件（Chrome Manifest V3，仿 Typora GitHub 风格）",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && vite build --config vite.content.config.ts"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.4",
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-task-lists": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.312",
+    "@types/dompurify": "^3.2.0",
+    "@types/markdown-it": "^14.1.2",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

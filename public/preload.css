@@ -1,0 +1,12 @@
+@keyframes lmv-fallback-show {
+  to {
+    opacity: 1;
+  }
+}
+
+/* document_start 阶段先隐藏浏览器默认的纯文本预览，避免未渲染内容闪烁；
+   若脚本异常未接管，500ms 后自动恢复显示，保证不会白屏。 */
+body > pre:only-child {
+  opacity: 0;
+  animation: lmv-fallback-show 0s 0.5s forwards;
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" role="img" aria-label="本地图片渲染示例">
+  <rect width="640" height="220" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2" />
+  <rect x="28" y="28" width="64" height="64" rx="14" fill="#24292f" />
+  <path d="M44 74V46h7l9 14 9-14h7v28h-7V58l-9 14-9-14v16h-7z" fill="#ffffff" />
+  <text x="114" y="56" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600" fill="#24292f">Local Markdown Viewer</text>
+  <text x="114" y="84" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#57606a">相对路径本地图片加载验证（./assets/sample.svg）</text>
+  <line x1="28" y1="118" x2="612" y2="118" stroke="#d8dee4" stroke-width="1" />
+  <text x="28" y="152" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#0969da">UTF-8 编码无乱码  ·  GFM 表格与任务列表  ·  代码语法高亮</text>
+  <text x="28" y="182" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#57606a">如果你能清晰看到这张图，说明本地 file:// 图片路径解析正常。</text>
+</svg>

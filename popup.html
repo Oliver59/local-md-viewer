@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Markdown Viewer - 使用引导</title>
+    <link rel="stylesheet" href="/src/popup/style.css" />
+  </head>
+  <body>
+    <main class="lmv-card">
+      <header class="lmv-header">
+        <div class="lmv-logo" aria-hidden="true">M</div>
+        <div>
+          <h1>Local Markdown Viewer</h1>
+          <p class="lmv-subtitle">本地 Markdown 阅读预览插件</p>
+        </div>
+      </header>
+
+      <section id="status-box" class="lmv-status" aria-live="polite">
+        <span id="status-badge" class="lmv-badge">检测中</span>
+        <p id="status-text" class="lmv-status-text">正在检测「允许访问文件网址」权限…</p>
+      </section>
+
+      <section id="guide-section" class="lmv-guide" hidden>
+        <h2>开启本地文件访问权限（3 步）</h2>
+        <ol>
+          <li>点击下方 <strong>「打开扩展设置页」</strong> 按钮。</li>
+          <li>找到 <strong>「允许访问文件网址」</strong> 开关并将其开启。</li>
+          <li>返回本页点击 <strong>「重新检测」</strong> 确认状态变为已就绪。</li>
+        </ol>
+        <div class="lmv-actions">
+          <button id="open-settings-btn" class="lmv-btn lmv-btn-primary" type="button">
+            打开扩展设置页
+          </button>
+          <button id="refresh-btn" class="lmv-btn lmv-btn-secondary" type="button">
+            重新检测
+          </button>
+        </div>
+      </section>
+
+      <section id="ready-section" class="lmv-ready" hidden>
+        <p>将任意本地 <code>.md</code> / <code>.markdown</code> / <code>.mkd</code> / <code>.mdown</code> 文件拖入 Chrome 或双击用 Chrome 打开，即可自动以 GitHub 风格渲染预览。</p>
+        <p class="lmv-tip">阅读页右上角可一键切换「原始源码 / 渲染视图」，直接按 <kbd>Ctrl</kbd>+<kbd>P</kbd> 可打印或导出 PDF。</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/popup/main.ts"></script>
+  </body>
+</html>
